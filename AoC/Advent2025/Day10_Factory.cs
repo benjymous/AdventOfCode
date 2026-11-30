@@ -4,27 +4,34 @@ namespace AoC.Advent2025;
 
 public class Day10 : IPuzzle
 {
-    public class Machine
-    {
-        bool[] TargetLights = [];
-        int[] TargetJolts = [];
-        readonly List<int[]> ButtonActions = [];
+    [Regex(@"\((.+)\)")] public record Button(HashSet<int> Values);
 
-        [Regex("(.+)")] public Machine(string input) => Parser.Factory(input, this, " ");
+    [Regex(@"\[(.+)\] (\(.+\)) \{(.+)\}")]
+    public class Machine(string l, [Split(" ")] Button[] b, int[] jolts) : Context
+    {
+        private readonly int[] TargetLights = [.. l.Select(c => c == '#' ? 1 : 0)];
+        private readonly int[] TargetJolts = jolts;
+        private readonly HashSet<int>[] ButtonActions = [.. b.Select(x => x.Values)];
 
         public int Solve(QuestionPart part)
         {
-            using var ctx = new Context();
-            var opt = ctx.MkOptimize();
+            var opt = MkOptimize();
 
-            int numButtons = ButtonActions.Count;
+            int numButtons = ButtonActions.Length;
+            int numLights = TargetLights.Length;
 
             // Each button can be pressed 0 or more times, must be whole number
             var numPressesPerButton = new IntExpr[numButtons];
+            var sortedButtonActions = new List<IntExpr>[numLights];
             for (int j = 0; j < numButtons; j++)
             {
-                numPressesPerButton[j] = ctx.MkIntConst(ctx.MkSymbol(j));
-                opt.Assert(ctx.MkGe(numPressesPerButton[j], ctx.MkInt(0))); // numPresses[j] >= 0
+                numPressesPerButton[j] = MkIntConst(MkSymbol(j));
+                opt.Assert(numPressesPerButton[j] >= 0);
+            }          
+            
+            for (int j=0; j<numLights; j++)
+            {
+                sortedButtonActions[j] = [.. ButtonActions.Zip(numPressesPerButton).Where(b => b.First.Contains(j)).Select(b => b.Second)];
             }
 
             // Define how button presses effect the target values
@@ -33,30 +40,30 @@ public class Day10 : IPuzzle
             if (part.One)
             {
                 // lights are toggled by presses
-                foreach (var light in TargetLights.Index())
+                for (int i=0; i<numLights; ++i)
                 {
-                    var termsSum = SumOfPressesForTarget(ctx, numPressesPerButton, light.Index);
+                    var termsSum = MkAdd(sortedButtonActions[i]) as IntExpr;
 
-                    var lhs = ctx.MkMod((IntExpr)termsSum, ctx.MkInt(2)); // check odd (on) or even (off)
-                    var rhs = ctx.MkInt(light.Item ? 1 : 0);
+                    var lhs = MkMod(termsSum, MkInt(2)); // check odd (on) or even (off)
+                    var rhs = MkInt(TargetLights[i]);
 
-                    opt.Assert(ctx.MkEq(lhs, rhs));
+                    opt.Assert(MkEq(lhs, rhs));
                 }
             }
             else
             {
                 // jolts are incremented by presses
-                foreach (var target in TargetJolts.Index())
+                for (int i=0;i<numLights; ++i) 
                 {
-                    var lhs = SumOfPressesForTarget(ctx, numPressesPerButton, target.Index);
-                    var rhs = ctx.MkInt(target.Item);
+                    var lhs = MkAdd(sortedButtonActions[i]);
+                    var rhs = MkInt(TargetJolts[i]);
 
-                    opt.Assert(ctx.MkEq(lhs, rhs));
+                    opt.Assert(MkEq(lhs, rhs));
                 }
             }
 
             // Objective: minimize sum of press values  (total presses)
-            var sumPresses = ctx.MkAdd(numPressesPerButton);
+            var sumPresses = MkAdd(numPressesPerButton);
             opt.MkMinimize(sumPresses);
 
             if (opt.Check() != Status.SATISFIABLE) return 0; // No solution
@@ -64,20 +71,9 @@ public class Day10 : IPuzzle
             // result 
             return ((IntNum)opt.Model.Eval(sumPresses)).Int;
         }
-
-        private ArithExpr SumOfPressesForTarget(Context ctx, IntExpr[] numPresses, int targetIndex)
-        {
-            return ctx.MkAdd(ButtonActions.Index()
-                .Where(button => button.Item.Contains(targetIndex))
-                .Select(button => numPresses[button.Index]));
-        }
-
-        [Regex(@"\[(.+)\]")] public void ParseLights(string l) => TargetLights = [.. l.Select(c => c == '#')];
-        [Regex(@"\((.+)\)")] public void ParseButton(int[] actions) => ButtonActions.Add(actions);
-        [Regex(@"\{(.+)\}")] public void ParseJolts(int[] jolts) => TargetJolts = jolts;
     }
 
-    static int Solve(Parser.AutoArray<Machine> machines, QuestionPart part) => machines.AsParallel().Sum(m => m.Solve(part));
+    private static int Solve(Parser.AutoArray<Machine> machines, QuestionPart part) => machines.AsParallel().Sum(m => m.Solve(part));
 
     public static int Part1(string input) => Solve(input, QuestionPart.Part1);
     public static int Part2(string input) => Solve(input, QuestionPart.Part2);

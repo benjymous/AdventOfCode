@@ -3,6 +3,7 @@
 namespace AoC.Advent2025.Test;
 
 [TestCategory("2025")]
+[TestCategory("Tree")]
 [TestClass]
 public class Day11Test
 {

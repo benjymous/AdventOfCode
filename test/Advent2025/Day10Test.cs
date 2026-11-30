@@ -4,6 +4,7 @@ namespace AoC.Advent2025.Test;
 
 [TestCategory("2025")]
 [TestCategory("Z3")]
+[TestCategory("RegexFactory")]
 [TestClass]
 public class Day10Test
 {

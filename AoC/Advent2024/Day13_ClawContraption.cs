@@ -1,4 +1,5 @@
 ﻿namespace AoC.Advent2024;
+
 public class Day13 : IPuzzle
 {
     [Regex(@"Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)")]
@@ -24,8 +25,8 @@ public class Day13 : IPuzzle
     }
 
     public static long Solve(string input, long additional = 0)
-        => Parser.Parse<ClawMachine>(input.SplitSections())
-                 .Sum(m => m.Solve(additional));
+            => Parser.Parse<ClawMachine>(input.SplitSections())
+                     .Sum(m => m.Solve(additional));
 
     public static long Part1(string input) => Solve(input);
     public static long Part2(string input) => Solve(input, 10000000000000);

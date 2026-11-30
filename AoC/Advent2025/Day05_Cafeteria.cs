@@ -21,7 +21,7 @@ public class Day05 : IPuzzle
     public static ulong Part2(string input)
     {
         var sections = input.SplitSections();
-        var rules = Parser.Parse<Range>(sections[0]).OrderBy(r => r.Low).ToList();
+        var rules = Parser.Parse<Range>(sections[0]).OrderBy(r => r.Low).ToList();        
 
         bool removed = false;
         do
@@ -35,12 +35,10 @@ public class Day05 : IPuzzle
                     var r2 = rules[i2];
                     if (r1.InRange(r2.Low) || r1.InRange(r2.High))
                     {
-                        var newRule = r1.Overlap(r2);
-
                         rules.Remove(r1);
                         rules.Remove(r2);
 
-                        rules.Add(newRule);
+                        rules.Add(r1.Overlap(r2));
 
                         removed = true;
                         break;

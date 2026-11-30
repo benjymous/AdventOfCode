@@ -122,3 +122,7 @@
   Create with enumerable of words
 
   See 2024 Day 19
+
+# Z3
+
+  See 2025 Day 10

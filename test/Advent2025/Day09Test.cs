@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace AoC.Advent2025.Test;
 
 [TestCategory("2025")]
+[TestCategory("Solver")]
 [TestClass]
 public class Day09Test
 {

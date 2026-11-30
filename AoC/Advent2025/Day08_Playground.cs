@@ -11,28 +11,22 @@ public class Day08 : IPuzzle
 
     public static long SolveCircuit(Parser.AutoArray<(long x, long y, long z)> boxes, int? connectionCount = null)
     {
-        var distances = GetDistances(boxes).OrderBy(kvp => kvp.dist)
+        var dsu = new DisjointSetUnion(boxes.Length);
+
+        foreach (var c in GetDistances(boxes).OrderBy(kvp => kvp.dist)
             .Select(kvp => kvp.pair)
-            .If(connectionCount != null, vals => vals.Take(connectionCount.Value));
-
-        HashSet<int>[] sets = [.. Enumerable.Range(0, boxes.Length).Select(i => new HashSet<int>() { i })];
-
-        foreach (var c in distances)
+            .If(connectionCount != null, vals => vals.Take(connectionCount.Value)))
         {
-            if (sets[c.Item1] != sets[c.Item2])
-            {
-                var combined = sets[c.Item1];
-                combined.UnionWith(sets[c.Item2]);
-
-                if (combined.Count == boxes.Length)
-                    return boxes[c.Item1].x * boxes[c.Item2].x;
-
-                foreach (var j in combined) sets[j] = combined;
-            }
+            if (dsu.Union(c.Item1, c.Item2) && dsu.Count == 1)
+                return boxes[c.Item1].x * boxes[c.Item2].x;
         }
 
-        return sets.Distinct().OrderByDescending(s => s.Count).Take(3).Product(s => s.Count);
+        return dsu.Sizes
+            .OrderByDescending(size => size)
+            .Take(3)
+            .Product();
     }
+
     public static long Part1(string input) => SolveCircuit(input, 1000);
     public static long Part2(string input) => SolveCircuit(input);
 
