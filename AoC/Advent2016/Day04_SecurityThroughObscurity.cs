@@ -4,7 +4,7 @@ public class Day04 : IPuzzle
     [Regex(@"(.+)-(\d+)\[(.+)\]")]
     public record class Room(string RoomName, int SectionID, string Checksum)
     {
-        public bool IsReal => Checksum == RoomName.Where(c => c != '-').GroupBy(c => c).Select(g => (val: g.Key, count: g.Count())).OrderByDescending(v => v.count).ThenBy(v => v.val).Take(5).Select(v => v.val).AsString();
+        public bool IsReal => Checksum == RoomName.Where(c => c != '-').CountBy(c => c).Select(g => (val: g.Key, count: g.Value)).OrderByDescending(v => v.count).ThenBy(v => v.val).Take(5).Select(v => v.val).AsString();
 
         public bool IsDesiredRoom => RoomName.Split("-").Where(p => p.Length == 9).Any(part => DecryptedStartsWith(part, "north"));
 

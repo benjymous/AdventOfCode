@@ -10,9 +10,9 @@ public class Day02 : IPuzzle
 
         foreach (var id in keys)
         {
-            var grp = id.GroupBy(c => c);
-            doubles += grp.Any(g => g.Count() == 2) ? 1 : 0;
-            triples += grp.Any(g => g.Count() == 3) ? 1 : 0;
+            var grp = id.CountBy(c => c);
+            doubles += grp.Any(g => g.Value == 2) ? 1 : 0;
+            triples += grp.Any(g => g.Value == 3) ? 1 : 0;
         }
 
         return doubles * triples;

@@ -48,8 +48,8 @@ public class Day05 : IPuzzle
         if (part.One) lines = [.. lines.Where(l => l.IsAxial)];
 
         return lines.SelectMany(line => line.Points)
-                    .GroupBy(p => p)
-                    .Count(g => g.Count() >= 2);
+                    .CountBy(p => p)
+                    .Count(g => g.Value >= 2);
     }
 
     public static int Part1(string input) => Solve(input, QuestionPart.Part1);

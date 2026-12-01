@@ -49,7 +49,7 @@ public class Day07 : IPuzzle
         _ => HandType.HighCard
     };
 
-    private static IEnumerable<(char Key, int Count)> GroupCards(string hand) => hand.GroupBy(c => c).Select(g => (g.Key, Count: g.Count())).OrderByDescending(g => g.Count);
+    private static IEnumerable<(char Key, int Count)> GroupCards(string hand) => hand.CountBy(c => c).Select(g => (g.Key, g.Value)).OrderByDescending(g => g.Value);
 
     public static IEnumerable<Hand> SortCards(IEnumerable<Hand> cards) => cards.OrderBy(h => (h.HandType, -h.Ordering));
 

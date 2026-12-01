@@ -67,7 +67,7 @@ public partial class Day24 : IPuzzle
         return s1.Cells.Count;
     }
 
-    private static HashSet<HexVectorPointy> GetInitialState(string input) => [.. input.Trim().Split("\n").Select(line => FollowPath(line)).GroupBy(v => v).Where(group => group.Count() % 2 == 1).Select(group => group.First())];
+    private static HashSet<HexVectorPointy> GetInitialState(string input) => [.. input.Trim().Split("\n").Select(line => FollowPath(line)).CountBy(v => v).Where(group => group.Value % 2 == 1).Select(group => group.Key)];
 
     public static int Part1(string input) => GetInitialState(input).Count;
 

@@ -37,10 +37,8 @@ public class Day17 : IPuzzle
     {
         var nogCombos = Noggify(input);
 
-        var results = nogCombos.GroupBy(combo => combo.CountBits())
-                               .First();
-
-        return results.Count();
+        return nogCombos.CountBy(combo => combo.CountBits())
+                               .First().Value;
     }
 
     public void Run(string input, ILogger logger)

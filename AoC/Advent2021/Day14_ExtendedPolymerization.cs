@@ -15,8 +15,8 @@ public class Day14 : IPuzzle
 
         var pairs = initial.Windows(2)
                            .Select(p => p.AsString())
-                           .GroupBy(p => p)
-                           .ToDictionary(g => g.Key, g => (long)g.Count());
+                           .CountBy(p => p)
+                           .ToDictionary(g => g.Key, g => (long)g.Value);
 
         for (int i = 0; i < steps; ++i)
         {

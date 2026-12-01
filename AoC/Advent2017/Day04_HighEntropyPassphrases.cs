@@ -2,10 +2,10 @@
 public class Day04 : IPuzzle
 {
     public static bool ValidationRule1(string passphrase) =>
-        !passphrase.Split(" ").GroupBy(w => w).Any(group => group.Count() > 1);
+        !passphrase.Split(" ").CountBy(w => w).Any(group => group.Value > 1);
 
     public static bool ValidationRule2(string passphrase) =>
-        !passphrase.Split(" ").Select(x => x.Order().AsString()).GroupBy(w => w).Any(group => group.Count() > 1);
+        !passphrase.Split(" ").Select(x => x.Order().AsString()).CountBy(w => w).Any(group => group.Value > 1);
 
     public static int Part1(string input) => Util.Split(input, "\n").Count(ValidationRule1);
 
