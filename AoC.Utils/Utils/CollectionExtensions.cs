@@ -843,14 +843,14 @@ namespace AoC.Utils
 
         public static (T value, int count) MostCommon<T>(this IEnumerable<T> vals)
         {
-            var result = vals.GroupBy(v => v).MaxBy(g => g.Count());
-            return (result.Key, result.Count());
+            var result = vals.CountBy(v => v).MaxBy(g => g.Value);
+            return (result.Key, result.Value);
         }
 
         public static (T value, int count) LeastCommon<T>(this IEnumerable<T> vals)
         {
-            var result = vals.GroupBy(v => v).MinBy(g => g.Count());
-            return (result.Key, result.Count());
+            var result = vals.CountBy(v => v).MinBy(g => g.Value);
+            return (result.Key, result.Value);
         }
 
         public static IEnumerable<(int x, int y)> WithinBounds(this IEnumerable<(int x, int y)> input, int minX, int maxX, int minY, int maxY)
@@ -919,6 +919,8 @@ namespace AoC.Utils
         }
 
         public static IEnumerable<TSource> If<TSource>(this IEnumerable<TSource> source, bool condition, Func<IEnumerable<TSource>, IEnumerable<TSource>> branch) => condition ? branch(source) : source;
+
+        public static IEnumerable<TSource> IfElse<TSource>(this IEnumerable<TSource> source, bool condition, Func<IEnumerable<TSource>, IEnumerable<TSource>> branchTrue, Func<IEnumerable<TSource>, IEnumerable<TSource>> branchFalse) => condition ? branchTrue(source) : branchFalse(source);
 
         public static (IEnumerable<T> True, IEnumerable<T> False) Partition<T>(this IEnumerable<T> source, Func<T, bool> predicate)
         {

@@ -6,35 +6,34 @@ namespace AoC.Advent2026.Test;
 [TestClass]
 public class Day01Test
 {
-    readonly string input = ""; // Util.GetInput<Day01>();
+    readonly string input = Util.GetInput<Day01>();
+    readonly string test = "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76";
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
     [TestMethod]
-    public void _01Test(string input, int expected)
+    public void ContainerSorting_01Test()
     {
-        Assert.AreEqual(expected, Day01.Part1(input));
+        Assert.AreEqual(186276, Day01.Part1(test));
     }
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
     [TestMethod]
-    public void _02Test(string input, int expected)
+    public void ContainerSorting_02Test()
     {
-        Assert.AreEqual(expected, Day01.Part2(input));
+        Assert.AreEqual(193050, Day01.Part2(test));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part1_Regression()
+    public void DustyShed_Part1_Regression()
     {
-        Assert.AreEqual(0, Day01.Part1(input));
+        Assert.AreEqual(687028804, Day01.Part1(input));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part2_Regression()
+    public void DustyShed_Part2_Regression()
     {
-        Assert.AreEqual(0, Day01.Part2(input));
+        Assert.AreEqual(312967830, Day01.Part2(input));
     }
 }
