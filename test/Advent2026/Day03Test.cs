@@ -6,35 +6,51 @@ namespace AoC.Advent2026.Test;
 [TestClass]
 public class Day03Test
 {
-    readonly string input = ""; // Util.GetInput<Day03>();
+    readonly string input = Util.GetInput<Day03>();
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
+    [DataRow("#...#\n.....\n.....\n.....\n#...#", 1)]
+    [DataRow(".#..#\n.....\n.....\n.#..#\n.....", 1)]
+    [DataRow(".....\n.....\n.##..\n.##..\n.....", 1)]
+    [DataRow("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 1)]
+    [DataRow("#..#\n.##.\n.##.\n#..#", 2)]
+    [DataRow("#...#\n.....\n..#.#\n.....\n#.#.#", 2)]
+    [DataRow("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#", 2)]
+    [DataRow(".##..\n.##.#\n.....\n#.##.\n..##.", 2)]
+    [DataRow("#.#.#\n.....\n#.#.#\n.....\n#.#.#", 5)]
+    [DataRow("#####\n#####\n#####\n#####\n#####", 30)]
     [TestMethod]
-    public void _01Test(string input, int expected)
+    public void TreeSquares_01Test(string input, int expected)
     {
         Assert.AreEqual(expected, Day03.Part1(input));
     }
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
+    [DataRow("#...#\n.....\n.....\n.....\n#...#", 1)]
+    [DataRow(".#...\n....#\n.....\n#....\n...#.", 1)]
+    [DataRow("..#..\n.....\n#...#\n.....\n..#..", 1)]
+    [DataRow("....#..\n.......\n#......\n.......\n......#\n.......\n..#....", 1)]
+    [DataRow("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 6)]
+    [DataRow("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 6)]
+    [DataRow("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 5)]
+    [DataRow("#######\n#######\n#######\n#######\n#######\n#######\n#######", 196)]
     [TestMethod]
-    public void _02Test(string input, int expected)
+    public void TreeSquares_02Test(string input, int expected)
     {
         Assert.AreEqual(expected, Day03.Part2(input));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part1_Regression()
+    public void Forest_Part1_Regression()
     {
-        Assert.AreEqual(0, Day03.Part1(input));
+        Assert.AreEqual(380, Day03.Part1(input));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part2_Regression()
+    public void Forest_Part2_Regression()
     {
-        Assert.AreEqual(0, Day03.Part2(input));
+        Assert.AreEqual(1980, Day03.Part2(input));
     }
 }
