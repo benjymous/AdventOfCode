@@ -10,7 +10,7 @@ public class Day05 : IPuzzle
         [Regex(@"\[\/(\d+)\]")] public static ButtFunc Divide(int val) => current => current / val;
         [Regex(@"\[(\d+)\-\>(\d+)\]")] public static ButtFunc Substitute(string from, string to) => current => int.Parse(current.ToString().Replace(from, to));
         [Regex(@"\[oct\]")] public static ButtFunc Oct() => current => int.Parse(Convert.ToString(current, 8));
-        [Regex(@"\[bksp\]")] public static ButtFunc Backspace() => current => int.TryParse(current.ToString()[..^1], out int res) ? res : 0;
+        [Regex(@"\[bksp\]")] public static ButtFunc Backspace() => current => current / 10;
     }
 
     public static int DoCombinations(string input, int steps = -1)
