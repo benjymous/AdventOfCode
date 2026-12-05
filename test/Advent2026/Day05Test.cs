@@ -6,35 +6,33 @@ namespace AoC.Advent2026.Test;
 [TestClass]
 public class Day05Test
 {
-    readonly string input = ""; // Util.GetInput<Day05>();
+    readonly string input = Util.GetInput<Day05>();
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
     [TestMethod]
-    public void _01Test(string input, int expected)
+    public void Buttons_01Test()
     {
-        Assert.AreEqual(expected, Day05.Part1(input));
+        Assert.AreEqual(4268, Day05.Part1("[9] [*9] [/2] [1->9] [oct] [bksp]"));
     }
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
     [TestMethod]
-    public void _02Test(string input, int expected)
+    public void Buttons_02Test()
     {
-        Assert.AreEqual(expected, Day05.Part2(input));
+        Assert.AreEqual(35332647, Day05.Part2("[9] [*9] [/2] [1->9] [oct] [bksp]"));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part1_Regression()
+    public void Microwave_Part1_Regression()
     {
-        Assert.AreEqual(0, Day05.Part1(input));
+        Assert.AreEqual(17925, Day05.Part1(input));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part2_Regression()
+    public void Microwave_Part2_Regression()
     {
-        Assert.AreEqual(0, Day05.Part2(input));
+        Assert.AreEqual(41404222, Day05.Part2(input));
     }
 }
