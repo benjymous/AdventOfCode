@@ -83,7 +83,7 @@
 
   Derive a class from IMap<coordtype>
   Implement GetNeighbours(coordtype)
-  Call class.FindPath(start, end)
+  Call class.FindPath(start, end)   (or measurepath if you just want path length)
 
 # BinarySearch
 

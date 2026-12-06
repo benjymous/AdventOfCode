@@ -77,6 +77,9 @@ namespace AoC.Utils.Pathfinding
     {
         public static TCoordinateType[] FindPath<TCoordinateType>(this IMap<TCoordinateType> map, TCoordinateType start, TCoordinateType goal)
             => AStar<TCoordinateType>.FindPath(map, start, goal);
+
+        public static int MeasurePath<TCoordinateType>(this IMap<TCoordinateType> map, TCoordinateType start, TCoordinateType goal)
+            => AStar<TCoordinateType>.FindPath(map, start, goal).Length;
     }
 
     public static class AStar<TCoordinateType>

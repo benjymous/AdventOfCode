@@ -941,5 +941,22 @@ namespace AoC.Utils
 
             return (trueList, falseList);
         }
+
+        public static bool AllEqual<T, TKey>(this IEnumerable<T> source, Func<T, TKey> selector)
+        {
+            using var e = source.GetEnumerator();
+            if (!e.MoveNext())
+                return true; // empty sequence
+
+            var first = selector(e.Current);
+
+            while (e.MoveNext())
+            {
+                if (!EqualityComparer<TKey>.Default.Equals(selector(e.Current), first))
+                    return false; // early out
+            }
+
+            return true;
+        }
     }
 }

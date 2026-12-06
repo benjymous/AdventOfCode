@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Collections.Generic;
 
 namespace AoC.Advent2026.Test;
 
@@ -6,35 +7,27 @@ namespace AoC.Advent2026.Test;
 [TestClass]
 public class Day06Test
 {
-    readonly string input = ""; // Util.GetInput<Day06>();
+    readonly string input = Util.GetInput<Day06>();
+    readonly string test = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3";
 
     [TestCategory("Test")]
-    [DataRow("???", 0)]
     [TestMethod]
-    public void _01Test(string input, int expected)
+    public void Corners_01Test()
     {
-        Assert.AreEqual(expected, Day06.Part1(input));
-    }
-
-    [TestCategory("Test")]
-    [DataRow("???", 0)]
-    [TestMethod]
-    public void _02Test(string input, int expected)
-    {
-        Assert.AreEqual(expected, Day06.Part2(input));
+        Assert.AreEqual(6, Day06.Part1(test));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part1_Regression()
+    public void LightNet_Part1_Regression()
     {
-        Assert.AreEqual(0, Day06.Part1(input));
+        Assert.AreEqual(513, Day06.Part1(input));
     }
 
     [TestCategory("Regression")]
     [TestMethod]
-    public void _Part2_Regression()
+    public void LightNet_Part2_Regression()
     {
-        Assert.AreEqual(0, Day06.Part2(input));
+        Assert.AreEqual((45,36), Day06.Part2(input));
     }
 }
