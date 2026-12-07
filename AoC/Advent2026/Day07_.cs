@@ -267,7 +267,7 @@ public class Day07 : IPuzzle
                 var e1 = data[i];
                 for (int j = 0; j < data.Length; ++j)
                 {
-                    if (i == j) continue;
+                    //if (i == j) continue;
 
                     var e2 = data[j];
 
@@ -278,12 +278,43 @@ public class Day07 : IPuzzle
                             var skip = new Location(e1.Id, e2.Offset.Value, e1.RelativeToB);
                             res.Add(skip);
                         }
-                        if (e1.Id == e2.Id && e1.RelativeToB == e2.RelativeToA)
-                        {
-                            var skip = 0;
-                            Console.WriteLine("!");
-                        }
                     }
+
+                    // A ->  B  -> C  -- e1
+                    // A -> +10 -> C  -- e2
+
+                    if (e1.Offset == null && e2.Offset != null)
+                    {
+
+                        if (e1.RelativeToA == e2.Id && e1.RelativeToB == e2.RelativeToB)
+                        {
+                            Console.WriteLine("??");
+
+                            var halfOff = e2.Offset.Value.DivideBy(2);
+
+                            var skip1 = new Location(e2.Id, halfOff, e1.Id);
+                            res.Add(skip1);
+
+                            var skip2 = new Location(e1.Id, halfOff, e1.RelativeToB);
+                            res.Add(skip2);
+                        }
+
+                        if (e1.RelativeToB == e2.Id && e1.RelativeToA == e2.RelativeToA)
+                        {
+                            Console.WriteLine("??");
+
+                            var halfOff = e2.Offset.Value.DivideBy(2);
+
+                            var skip1 = new Location(e2.Id, halfOff, e1.Id);
+                            res.Add(skip1);
+
+                            var skip2 = new Location(e1.Id, halfOff, e1.RelativeToA);
+                            res.Add(skip2);
+                        }
+
+                    }
+
+
                    
                 }
             }

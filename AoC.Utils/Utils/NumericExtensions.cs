@@ -183,6 +183,8 @@
 
         public static (int x, int y, int z) Subtract(this (int x, int y, int z) left, (int x, int y, int z) right) => (left.x - right.x, left.y - right.y, left.z - right.z);
 
+        public static (int x, int y) DivideBy(this (int x, int y) left, int right) => (left.x / right, left.y / right);
+
         public static T Sum<T>(this IEnumerable<T> elements) where T : ISummable<T> => elements.Skip(1).Aggregate(elements.First(), (total, val) => total + val);
 
         public static TResult Sum<TSource, TResult>(this IEnumerable<TSource> elements, Func<TSource, TResult> selector) where TResult : ISummable<TResult> => elements.Skip(1).Aggregate(selector(elements.First()), (total, val) => total + selector(val));

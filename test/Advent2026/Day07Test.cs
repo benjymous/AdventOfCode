@@ -47,6 +47,16 @@ public class Day07Test
     }
 
     [TestMethod]
+    public void _02SimpleTest()
+    {
+        var map = new Day07.Map("A is at 0,0\nA is between SHOVEL and X\nSHOVEL is +10,+10 from X");
+
+        Assert.AreEqual((5, 5), map.Resolve("SHOVEL"));
+        Assert.AreEqual((0, 0), map.Resolve("A"));
+        Assert.AreEqual((-5, -5), map.Resolve("X"));
+    }
+
+    [TestMethod]
     public void _02Partition()
     {
         var map = new Day07.Map(input);
