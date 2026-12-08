@@ -2,7 +2,6 @@
 
 public class Day04 : IPuzzle
 {
-
     public static bool TestPattern(string line, char[] pattern)
     {
         for (int i = 0, j = 0; i < line.Length; ++i, j = (j + 1) % pattern.Length)
@@ -19,16 +18,16 @@ public class Day04 : IPuzzle
         for (int i = 0; i < result.Length; ++i)
         {
             char r = result[i];
-            for (int j=1; j<parts.Length; ++j)
+            for (int j = 1; j < parts.Length; ++j)
             {
                 var p = parts[j];
                 if (i < p.Length && p[i] != r)
-                {                   
+                {
                     if (r == '?')
                         r = p[i];
                     else if (p[i] != '?')
                         return null;
-                }                
+                }
             }
             result[i] = r;
         }
@@ -36,7 +35,7 @@ public class Day04 : IPuzzle
         return result;
     }
 
-    public static int SolvePattern(string line) //=> Memoize(line, _ =>
+    public static int SolvePattern(string line)
     {
         // single char repeated
         if (line.All(c => c == line[0])) return 1;
@@ -68,7 +67,7 @@ public class Day04 : IPuzzle
         }
 
         return line.Length;
-    }//);
+    }
 
     public static int Part1(string input) => Util.Split(input).Sum(SolvePattern);
 
