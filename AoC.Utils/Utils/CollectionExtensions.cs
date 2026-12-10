@@ -474,6 +474,15 @@ namespace AoC.Utils
         public static Queue<T> ToQueue<T>(this IEnumerable<T> sequence) => [.. sequence];
         public static Stack<T> ToStack<T>(this IEnumerable<T> sequence) => new(sequence);
 
+        public static PriorityQueue<T,int> ToPriorityQueue<T>(this IEnumerable<(T e,int p)> sequence)
+        {
+            var pq = new PriorityQueue<T, int>();
+
+            pq.EnqueueRange(sequence);
+
+            return pq;
+        }
+
         public static void EnqueueRange<T>(this Queue<T> queue, IEnumerable<T> sequence)
         {
             foreach (var t in sequence) queue.Enqueue(t);
